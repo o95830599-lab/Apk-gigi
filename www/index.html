@@ -43,7 +43,6 @@
       overscroll-behavior: none;
     }
 
-    /* ---------- فید عمودی تمام‌صفحه Reels ---------- */
     #feed {
       width: 100%;
       height: 100dvh;
@@ -103,7 +102,6 @@
       opacity: 0;
     }
 
-    /* انیمیشن قلب هنگام دبل‌تپ روی عکس */
     .heart-burst {
       position: absolute;
       z-index: 15;
@@ -126,7 +124,6 @@
       100% { opacity: 0; transform: scale(1.25); }
     }
 
-    /* گرادیان‌های بالا و پایین برای خوانایی HUD */
     .vignette-top,
     .vignette-bottom {
       position: fixed;
@@ -149,7 +146,6 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
     }
 
-    /* ---------- نوار بالایی (شمارنده + فیلتر علاقه‌مندی) ---------- */
     #topBar {
       position: fixed;
       top: calc(14px + var(--safe-top));
@@ -200,7 +196,6 @@
       fill: none;
     }
 
-    /* ---------- دکمه‌های شناور پایین-راست (استاندارد Reels) ---------- */
     #actionDock {
       position: fixed;
       right: calc(16px + var(--safe-right));
@@ -221,6 +216,8 @@
     }
 
     .glass-btn {
+      position: relative;
+      overflow: hidden;
       width: 48px;
       height: 48px;
       border-radius: 50%;
@@ -273,6 +270,7 @@
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
+      pointer-events: none;
     }
 
     .dock-label {
@@ -282,7 +280,6 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
-    /* ---------- اطلاعات ظریف پایین-چپ (مشابه کپشن ریلز) ---------- */
     #bottomMeta {
       position: fixed;
       left: calc(18px + var(--safe-left));
@@ -313,7 +310,6 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
-    /* مخفی‌سازی کامل HUD با یک لمس */
     body.hud-hidden #topBar {
       opacity: 0;
       transform: translateY(-14px);
@@ -336,7 +332,6 @@
       opacity: 0;
     }
 
-    /* ---------- طراحی جدید و مدرن صفحه خوش‌آمدگویی (Empty State) ---------- */
     #emptyState {
       position: fixed;
       inset: 0;
@@ -375,7 +370,6 @@
       left: -60px;
     }
 
-    /* کارت پیش‌نمایش شیشه‌ای ریلز در صفحه شروع */
     .preview-card {
       position: relative;
       width: 176px;
@@ -495,6 +489,7 @@
 
     .empty-btn {
       position: relative;
+      overflow: hidden;
       z-index: 2;
       display: inline-flex;
       align-items: center;
@@ -510,7 +505,7 @@
       font-weight: 700;
       box-shadow: 0 10px 28px rgba(255, 46, 99, 0.4);
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease;
     }
 
     .empty-btn:active {
@@ -523,18 +518,29 @@
       stroke: currentColor;
       stroke-width: 2.3;
       fill: none;
+      pointer-events: none;
     }
 
-    /* ---------- Toast & Modals ---------- */
+    /* لایه مستقیم انتخاب فایل روی دکمه‌ها برای باز شدن بدون واسطه گالری در Android WebView */
+    .direct-file-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
     #toast {
       position: fixed;
       top: calc(64px + var(--safe-top));
       left: 50%;
       transform: translate(-50%, -12px);
-      max-width: 86vw;
-      padding: 8px 16px;
+      max-width: 88vw;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(24, 24, 29, 0.9);
+      background: rgba(24, 24, 29, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
@@ -671,28 +677,15 @@
     .hidden {
       display: none !important;
     }
-
-    .visually-hidden-input {
-      position: fixed;
-      top: -120px;
-      left: -120px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
   </style>
 </head>
 <body>
 
-  <!-- فید عمودی عکس‌ها -->
   <main id="feed" aria-label="نمایشگر ریلز"></main>
 
-  <!-- گرادیان‌های بالا و پایین -->
   <div class="vignette-top hidden" id="vignetteTop"></div>
   <div class="vignette-bottom hidden" id="vignetteBottom"></div>
 
-  <!-- نوار بالایی -->
   <header id="topBar" class="hidden">
     <div class="pill-glass" id="counterText">۱ / ۱</div>
     <button class="pill-glass" id="btnFilterFav" aria-label="فیلتر پسندیده‌ها">
@@ -703,20 +696,19 @@
     </button>
   </header>
 
-  <!-- اطلاعات پایین-چپ -->
   <div id="bottomMeta" class="hidden">
     <div class="meta-badge">Reels Offline</div>
-    <div class="meta-sub" id="metaSubText">دبل‌تپ برای پسندیدن • لمس برای تمام‌صفحه</div>
+    <div class="meta-sub">دبل‌تپ برای پسندیدن • لمس برای تمام‌صفحه</div>
   </div>
 
-  <!-- دکمه‌های شناور پایین-راست (استاندارد Reels) -->
   <nav id="actionDock" class="hidden" aria-label="ابزارهای ریلز">
     <div class="dock-item">
-      <button class="glass-btn btn-add-reels" id="btnAdd" aria-label="افزودن عکس">
+      <div class="glass-btn btn-add-reels" id="btnAdd" role="button" tabindex="0" aria-label="افزودن عکس">
         <svg viewBox="0 0 24 24">
           <path d="M12 5v14M5 12h14" />
         </svg>
-      </button>
+        <input type="file" id="dockFileInput" accept="image/*" multiple class="direct-file-overlay" aria-label="انتخاب عکس" />
+      </div>
       <span class="dock-label">افزودن</span>
     </div>
 
@@ -748,7 +740,6 @@
     </div>
   </nav>
 
-  <!-- صفحه خوش‌آمدگویی جدید با پیش‌نمایش Reels -->
   <section id="emptyState">
     <div class="ambient-orb-1"></div>
     <div class="ambient-orb-2"></div>
@@ -781,14 +772,19 @@
     <h1 class="empty-title">گالری ریلز آفلاین</h1>
     <p class="empty-sub">عکس‌های خود را از گالری انتخاب کنید تا در فید تمام‌صفحه و بدون نیاز به اینترنت مرور شوند.</p>
 
-    <button class="empty-btn" id="btnEmptyAdd">
+    <div class="empty-btn" id="btnEmptyAdd" role="button" tabindex="0">
       <svg viewBox="0 0 24 24">
         <path d="M12 5v14M5 12h14" />
       </svg>
       <span>انتخاب عکس از گالری</span>
-    </button>
+      <input type="file" id="emptyFileInput" accept="image/*" multiple class="direct-file-overlay" aria-label="انتخاب عکس از گالری" />
+    </div>
   </section>
 
-  <!-- مودال تایید حذف -->
   <div id="confirmOverlay" role="dialog" aria-modal="true">
-    <div class=
+    <div class="confirm-sheet">
+      <div class="confirm-title">حذف این عکس؟</div>
+      <div class="confirm-desc">این عکس فقط از برنامه حذف می‌شود و در گالری گوشی باقی می‌ماند.</div>
+      <div class="confirm-actions">
+        <button class="sheet-btn cancel" id="btnCancelDelete">انصراف</button>
+        <button class="sheet-btn delete" id="btnConfirmDelete">حذف</butto
