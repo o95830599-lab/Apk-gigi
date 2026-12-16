@@ -1,18 +1,11 @@
 {
-  "name": "photo-reels-app",
+  "name": "reels-gallery",
   "version": "1.0.0",
-  "description": "Instagram Reels-style Photo Viewer and Offline Storage App",
-  "main": "www/index.html",
-  "scripts": {
-    "build": "echo 'No build step needed, www folder ready'",
-    "cap-sync": "npx cap sync"
-  },
+  "private": true,
   "dependencies": {
-    "@capacitor/core": "^6.0.0",
-    "@capacitor/android": "^6.0.0",
-    "@capawesome/capacitor-file-picker": "^6.0.0"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^6.0.0"
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capawesome/capacitor-file-picker": "^6.1.0"
   }
 }
