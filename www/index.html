@@ -15,11 +15,9 @@
       --text-secondary: rgba(255, 255, 255, 0.65);
       --danger: #ff453a;
       --danger-bg: rgba(255, 69, 58, 0.18);
-      --accent: #ffffff;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     * {
@@ -41,7 +39,6 @@
       overscroll-behavior: none;
     }
 
-    /* فید عمودی تمام‌صفحه شبیه Reels */
     #feed {
       width: 100%;
       height: 100dvh;
@@ -71,7 +68,6 @@
       background: #000;
     }
 
-    /* پس‌زمینه بلور محیطی (Ambient Blur) */
     .slide-bg {
       position: absolute;
       inset: -10%;
@@ -85,7 +81,6 @@
       transition: opacity 0.25s ease;
     }
 
-    /* تصویر اصلی */
     .slide-img {
       position: relative;
       width: 100%;
@@ -93,7 +88,6 @@
       object-fit: contain;
       z-index: 2;
       pointer-events: none;
-      transition: transform 0.25s ease;
     }
 
     body.mode-cover .slide-img {
@@ -104,7 +98,6 @@
       opacity: 0;
     }
 
-    /* گرادیان‌های بسیار ظریف بالا و پایین برای خوانایی دکمه‌ها */
     .vignette-top,
     .vignette-bottom {
       position: fixed;
@@ -127,7 +120,6 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
     }
 
-    /* نوار بالایی مینیمال (شمارنده) */
     #topBar {
       position: fixed;
       top: calc(16px + var(--safe-top));
@@ -149,12 +141,10 @@
       border: 1px solid var(--glass-border);
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.3px;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
-    /* دکمه‌های شیشه‌ای شناور (کنار صفحه) */
     #actionDock {
       position: fixed;
       left: calc(16px + var(--safe-left));
@@ -180,7 +170,7 @@
       justify-content: center;
       cursor: pointer;
       outline: none;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
     .glass-btn:active {
@@ -192,10 +182,6 @@
       background: rgba(255, 255, 255, 0.92);
       color: #000000;
       border-color: transparent;
-    }
-
-    .glass-btn.btn-primary:active {
-      background: rgba(255, 255, 255, 0.78);
     }
 
     .glass-btn.btn-danger:active {
@@ -214,7 +200,6 @@
       stroke-linejoin: round;
     }
 
-    /* مخفی‌سازی کنترل‌ها در حالت نمایش تمیز */
     body.hud-hidden #topBar {
       opacity: 0;
       transform: translateY(-12px);
@@ -232,7 +217,6 @@
       opacity: 0;
     }
 
-    /* حالت خالی (وقتی هنوز عکسی اضافه نشده) */
     #emptyState {
       position: fixed;
       inset: 0;
@@ -271,7 +255,6 @@
       font-size: 19px;
       font-weight: 600;
       margin-bottom: 8px;
-      letter-spacing: -0.2px;
     }
 
     .empty-sub {
@@ -295,12 +278,10 @@
       font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.2s ease;
     }
 
     .empty-btn:active {
       transform: scale(0.95);
-      opacity: 0.88;
     }
 
     .empty-btn svg {
@@ -311,21 +292,21 @@
       fill: none;
     }
 
-    /* پیامک وضعیت (Toast) */
     #toast {
       position: fixed;
       bottom: calc(32px + var(--safe-bottom));
       left: 50%;
       transform: translate(-50%, 16px);
+      max-width: 88vw;
       padding: 9px 18px;
       border-radius: 999px;
-      background: rgba(28, 28, 32, 0.86);
+      background: rgba(28, 28, 32, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
       font-size: 13px;
-      white-space: nowrap;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       z-index: 60;
@@ -337,7 +318,6 @@
       transform: translate(-50%, 0);
     }
 
-    /* مودال تایید حذف */
     #confirmOverlay {
       position: fixed;
       inset: 0;
@@ -402,11 +382,6 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.16s ease, transform 0.14s ease;
-    }
-
-    .sheet-btn:active {
-      transform: scale(0.97);
     }
 
     .sheet-btn.cancel {
@@ -418,6 +393,339 @@
       background: var(--danger);
       color: #ffffff;
     }
+
+    #loaderOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    #loaderOverlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .loader-text {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* اینپوت فایل نباید display:none باشد تا Android WebView کلیک را بلاک نکند */
+    .visually-hidden-input {
+      position: fixed;
+      top: -120px;
+      left: -120px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main id="feed" aria-label="نمایشگر عکس"></main>
+
+  <div class="vignette-top hidden" id="vignetteTop"></div>
+  <div class="vignette-bottom hidden" id="vignetteBottom"></div>
+
+  <header id="topBar" class="hidden">
+    <div class="counter-pill" id="counterText">۱ / ۱</div>
+  </header>
+
+  <nav id="actionDock" class="hidden" aria-label="ابزارها">
+    <button class="glass-btn btn-primary" id="btnAdd" aria-label="افزودن عکس">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+
+    <button class="glass-btn" id="btnFit" aria-label="تغییر حالت نمایش">
+      <svg id="iconFit" viewBox="0 0 24 24">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+    </button>
+
+    <button class="glass-btn btn-danger" id="btnDelete" aria-label="حذف عکس">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" />
+      </svg>
+    </button>
+  </nav>
+
+  <section id="emptyState">
+    <div class="empty-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="M21 15l-5-5L5 21" />
+      </svg>
+    </div>
+    <h1 class="empty-title">گالری شما خالی است</h1>
+    <p class="empty-sub">عکس‌های دلخواه را از گالری گوشی اضافه کنید تا به‌صورت آفلاین و تمام‌صفحه مرور شوند.</p>
+    <button class="empty-btn" id="btnEmptyAdd">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>انتخاب از گالری</span>
+    </button>
+  </section>
+
+  <div id="confirmOverlay" role="dialog" aria-modal="true">
+    <div class="confirm-sheet">
+      <div class="confirm-title">حذف این عکس؟</div>
+      <div class="confirm-desc">این عکس فقط از برنامه حذف می‌شود و در گالری گوشی باقی می‌ماند.</div>
+      <div class="confirm-actions">
+        <button class="sheet-btn cancel" id="btnCancelDelete">انصراف</button>
+        <button class="sheet-btn delete" id="btnConfirmDelete">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loaderOverlay">
+    <div class="spinner"></div>
+    <div class="loader-text" id="loaderText">در حال افزودن عکس‌ها...</div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <input type="file" id="fallbackInput" accept="image/*" multiple class="visually-hidden-input" />
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DB_NAME = 'ReelsPhotoGalleryDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'photos';
+      const FIT_STORAGE_KEY = 'reels_fit_cover_mode';
+
+      const feedEl = document.getElementById('feed');
+      const emptyStateEl = document.getElementById('emptyState');
+      const topBarEl = document.getElementById('topBar');
+      const actionDockEl = document.getElementById('actionDock');
+      const vignetteTopEl = document.getElementById('vignetteTop');
+      const vignetteBottomEl = document.getElementById('vignetteBottom');
+      const counterTextEl = document.getElementById('counterText');
+      const toastEl = document.getElementById('toast');
+      const loaderOverlayEl = document.getElementById('loaderOverlay');
+      const loaderTextEl = document.getElementById('loaderText');
+      const confirmOverlayEl = document.getElementById('confirmOverlay');
+      const fallbackInputEl = document.getElementById('fallbackInput');
+      const iconFitEl = document.getElementById('iconFit');
+
+      const btnAdd = document.getElementById('btnAdd');
+      const btnEmptyAdd = document.getElementById('btnEmptyAdd');
+      const btnFit = document.getElementById('btnFit');
+      const btnDelete = document.getElementById('btnDelete');
+      const btnCancelDelete = document.getElementById('btnCancelDelete');
+      const btnConfirmDelete = document.getElementById('btnConfirmDelete');
+
+      let db = null;
+      let photos = [];
+      let currentIndex = 0;
+      let observer = null;
+      let toastTimer = null;
+      let isCoverMode = localStorage.getItem(FIT_STORAGE_KEY) === '1';
+
+      function toPersianDigits(num) {
+        return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      function setLoading(active, text = 'در حال افزودن عکس‌ها...') {
+        loaderTextEl.textContent = text;
+        loaderOverlayEl.classList.toggle('show', active);
+      }
+
+      function base64ToBlob(base64Data, mimeType = 'image/jpeg') {
+        const cleanBase64 = base64Data.includes(',')
+          ? base64Data.split(',')[1]
+          : base64Data;
+        const binaryString = atob(cleanBase64);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        return new Blob([bytes], { type: mimeType });
+      }
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (event) => {
+            const database = event.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, {
+                keyPath: 'id',
+                autoIncrement: true
+              });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function loadAllPhotos() {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const items = req.result || [];
+            items.sort((a, b) => (b.id || 0) - (a.id || 0));
+            resolve(items);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function saveBlobsToDB(blobs) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const now = Date.now();
+
+          blobs.forEach((blob, idx) => {
+            store.add({
+              blob,
+              type: blob.type || 'image/jpeg',
+              createdAt: now + idx
+            });
+          });
+
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function deletePhotoFromDB(id) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function applyFitMode() {
+        document.body.classList.toggle('mode-cover', isCoverMode);
+        if (isCoverMode) {
+          iconFitEl.innerHTML = '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />';
+        } else {
+          iconFitEl.innerHTML = '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />';
+        }
+      }
+
+      function updateCounter() {
+        if (photos.length === 0) return;
+        const safeIdx = Math.max(0, Math.min(currentIndex, photos.length - 1));
+        counterTextEl.textContent = `${toPersianDigits(safeIdx + 1)} / ${toPersianDigits(photos.length)}`;
+      }
+
+      function updateVisibility() {
+        const hasPhotos = photos.length > 0;
+        emptyStateEl.classList.toggle('hidden', hasPhotos);
+        topBarEl.classList.toggle('hidden', !hasPhotos);
+        actionDockEl.classList.toggle('hidden', !hasPhotos);
+        vignetteTopEl.classList.toggle('hidden', !hasPhotos);
+        vignetteBottomEl.classList.toggle('hidden', !hasPhotos);
+        if (!hasPhotos) {
+          document.body.classList.remove('hud-hidden');
+        }
+      }
+
+      function revokeAllUrls() {
+        photos.forEach((item) => {
+          if (item.url) URL.revokeObjectURL(item.url);
+        });
+      }
+
+      function setupObserver() {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = Number(entry.target.dataset.index);
+                if (!Number.isNaN(idx)) {
+                  currentIndex = idx;
+                  updateCounter();
+                }
+              }
+            });
+          },
+          { root: feedEl, threshold: 0.6 }
+        );
+
+        feedEl.querySelectorAll('.slide').forEach((el) => observer.observe(el));
+      }
+
+      async function renderFeed(scrollToTop = false) {
+        revokeAllUrls();
+        const records = await loadAllPhotos();
+
+        photos = records.map((rec) => ({
+          id: rec.id,
+          blob: rec.blob,
+          url: URL.createObjectURL(rec.blob),
+          createdAt: rec.createdAt
+        }));
+
+        feedEl.innerHTML = '';
+
+        if (photos.length === 0) {
+          currentIndex = 0;
+          updateVisibility();
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        photos.forEach((photo, index) => {
+          const slide = document.createElement('section');
+          slide.className = 'slide';
+          slide.dataset.id = String(photo.id);
+          slide.dataset.index = String(index);
+
+          const bgI   }
 
     /* لایه لودینگ هنگام افزودن عکس‌های حجیم */
     #loaderOverlay {
