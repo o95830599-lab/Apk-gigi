@@ -29,6 +29,8 @@ jobs:
 
       - name: Add Android Platform and Sync
         run: |
+          rm -f capacitor.config.ts capacitor.config.js
+          node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({ appId: "com.reelsgallery.app", appName: "Reels Gallery", webDir: "www" }, null, 2))'
           if [ ! -d "android" ]; then
             npx cap add android
           fi
